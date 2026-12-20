@@ -140,6 +140,10 @@ html:has(dialog[open]){overflow:hidden}
 .playerbar button{font-size:23px;border:1px solid #fff5;width:46px;height:46px;border-radius:50%;text-align:center;flex:none}
 .playerbar button:hover{background:#ff64ae;color:#140913}
 .bio{max-width:660px}
+.sources{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px;color:#ddd;font-size:14px}
+#quality{background:#29272f;color:white;font:inherit;border:1px solid #fff4;border-radius:10px;padding:10px;max-width:100%;margin-left:auto}
+#quality option{background:#29272f;color:white}
+#notice:empty{display:none}
 .bio p{font-size:18px;white-space:pre-line;margin-bottom:12px}
 .flying{overflow:hidden}
 .flying header{pointer-events:none}
