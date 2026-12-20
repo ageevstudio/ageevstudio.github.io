@@ -1,15 +1,15 @@
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
-const catalog=PORTFOLIO.sections.flatMap(s=>s.items.map(w=>({...w,ai:s.id==='ai-videos'||w.id==='disco'})));
+const catalog=PORTFOLIO.sections.flatMap(s=>s.items.map(w=>({...w,ai:s.id==='ai-videos'||['disco','mini-film'].includes(w.id)})));
 const dialog=$('dialog'),film=$('dialog video'),grid=$('.grid'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let lang='ru', queue=[],index=0,mode='home',filter='all',flight=null,oldURL='',activePreview=null;
 try{const saved=localStorage.getItem('ageev.lang');if(languages.includes(saved))lang=saved}catch{}
 const t=k=>strings[k].split('|')[languages.indexOf(lang)];
-const filters={all:()=>true,wide:w=>!w.vertical&&!w.square,tall:w=>w.vertical,short:w=>w.vertical&&w.id!=='on-moi'};
+const filters={all:()=>true,wide:w=>!w.vertical&&!w.square,tall:w=>w.vertical};
 const label=w=>{
  if(lang==='ru')return w;
  const [title,text]=translations[w.id].split('|')[languages.indexOf(lang)-1].split('/');
- return {...w,title,text,kind:w.vertical?(filters.short(w)?t('short'):t('tall')):w.square?'Telegram':w.ai?t('ai'):t('wide')};
+ return {...w,title,text,kind:w.vertical?t('tall'):w.square?'Telegram':w.ai?t('ai'):t('wide')};
 };
 function localize(){
  document.documentElement.lang=lang;
@@ -49,7 +49,7 @@ function preview(card,w){
 }
 function render(animate=false){
  stopPreview();
- grid.classList.toggle('vertical',['short','tall'].includes(filter));
+ grid.classList.toggle('vertical',filter==='tall');
  grid.replaceChildren();
  $$('.filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.key===filter));
  const list=catalog.filter(w=>w.ai===(mode==='ai')&&filters[filter](w));
